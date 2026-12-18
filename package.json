@@ -1,0 +1,56 @@
+{
+  "name": "@memorax-hackathon/dsh-memorax-qq-bridge",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "MemoraX QQ Project Bridge: binds QQ group conversations to MemoraX projects through project-scoped API keys.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeoGoat2004/dsh-memorax-qq-bridge.git"
+  },
+  "homepage": "https://github.com/LeoGoat2004/dsh-memorax-qq-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/LeoGoat2004/dsh-memorax-qq-bridge/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "qqbot",
+    "memorax",
+    "memory"
+  ],
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "main": "./src/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "bindings.example.json",
+    "icon.svg",
+    "locale",
+    "docs",
+    "LICENSE",
+    "README.md",
+    "README.zh.md",
+    "SECURITY.md",
+    "tests",
+    "scripts"
+  ],
+  "scripts": {
+    "test": "node --test tests/bridge.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

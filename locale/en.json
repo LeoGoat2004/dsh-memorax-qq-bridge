@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MemoraX QQ Project Bridge",
+    "description": "Binds QQ group sessions to MemoraX projects. Reads the group from the QQ bot's session mapping and uses that project's dedicated read/write API key for the official MemoraX Add and Search endpoints. Unbound groups are rejected."
+  }
+}

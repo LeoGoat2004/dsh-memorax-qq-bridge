@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MemoraX QQ Project Bridge",
+    "description": "把 QQ 群会话绑定到 MemoraX 项目：通过 QQ 机器人会话映射确定群，使用该项目的专属 API Key 调用 MemoraX 官方接口。未绑定的群会被拒绝。"
+  }
+}
