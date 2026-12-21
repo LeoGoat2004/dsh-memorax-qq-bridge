@@ -7,7 +7,7 @@ export const KIND_LABELS = Object.freeze({
   note: '团队事实',
 })
 
-function errorDetail(value) {
+function errorDetail(value: any) {
   if (value == null) return ''
   if (typeof value === 'string') return value.slice(0, 500)
   if (typeof value === 'object' && typeof value.message === 'string') return value.message.slice(0, 500)
@@ -18,7 +18,7 @@ function errorDetail(value) {
   }
 }
 
-function delay(ms, signal) {
+function delay(ms: any, signal: any) {
   return new Promise<void>((resolve, reject) => {
     if (signal?.aborted) {
       reject(signal.reason instanceof Error ? signal.reason : new Error('MemoraX 操作已取消'))
@@ -83,7 +83,7 @@ export async function searchProjectMemory({
   topK = 4,
   signal,
   timeoutMs = 60000,
-}) {
+}: any) {
   const normalizedQuery = typeof query === 'string' ? query.trim() : ''
   if (normalizedQuery === '') throw new Error('query 不能为空。')
   const k = Math.min(10, Math.max(1, Number.isInteger(topK) ? topK : 4))
@@ -107,7 +107,7 @@ export async function searchProjectMemory({
     throw new Error(`MemoraX 检索未完成（status=${String(data.status)}）。`)
   }
   const items = Array.isArray(data.data) ? data.data : []
-  const results = items.map((item) => {
+  const results = items.map((item: any) => {
     const result: any = { id: item.id, memory: item.memory }
     if (typeof item.score === 'number') result.score = item.score
     if (typeof item.created_at === 'string') result.created_at = item.created_at
@@ -134,8 +134,8 @@ export async function rememberProjectMemory({
   requestTimeoutMs = 60000,
   pollTimeoutMs = 45000,
   pollIntervalMs = 1500,
-}) {
-  const label = KIND_LABELS[kind]
+}: any) {
+  const label = KIND_LABELS[kind as keyof typeof KIND_LABELS]
   if (!label) throw new Error('kind 必须是 decision、todo、pitfall 或 note。')
   const text = typeof content === 'string' ? content.trim() : ''
   if (text.length < 4) throw new Error('content 太短，至少需要 4 个字符。')

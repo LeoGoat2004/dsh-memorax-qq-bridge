@@ -5,18 +5,18 @@ import { KIND_LABELS, rememberProjectMemory, searchProjectMemory } from './memor
 export const name = 'memorax-qq-bridge'
 export const inject = ['tools', 'credentials']
 
-function textBlock(text) {
+function textBlock(text: any) {
   return [{ type: 'text', text }]
 }
 
-function projectTitle(value) {
+function projectTitle(value: any) {
   return value?.projectName || value?.projectId || '未命名项目'
 }
 
-export function apply(ctx, inputConfig) {
+export function apply(ctx: any, inputConfig: any) {
   const config = normalizeConfig(inputConfig)
 
-  async function apiKey(credentialRef) {
+  async function apiKey(credentialRef: any) {
     const resolved = await ctx.credentials.resolve(credentialRef)
     if (!resolved?.value) {
       throw new Error(`MemoraX 项目 API Key 未配置：请在 DSH 凭据文件 refs 中设置 ${credentialRef}。`)
@@ -24,7 +24,7 @@ export function apply(ctx, inputConfig) {
     return resolved.value
   }
 
-  async function scopeOf(exec) {
+  async function scopeOf(exec: any) {
     if (typeof exec?.agent?.id !== 'string' || exec.agent.id === '') {
       throw new Error('MemoraX QQ 工具需要一个 DSH Agent 会话。')
     }
@@ -76,13 +76,13 @@ export function apply(ctx, inputConfig) {
         },
         required: ['namespace', 'query', 'count', 'results'],
       },
-      render(_args, value) {
+      render(_args: any, value: any) {
         const project = projectTitle(value)
         if (!value || value.count === 0) {
           return textBlock(`MemoraX 团队记忆（项目：${project}）：没有检索到与「${value?.query ?? ''}」相关的记录。请明确告诉群成员团队记忆里没有这条记录，不要编造历史。`)
         }
         const lines = [`MemoraX 团队记忆（项目：${project}）检索到 ${value.count} 条相关记忆：`]
-        value.results.forEach((item, index) => {
+        value.results.forEach((item: any, index: any) => {
           lines.push('')
           lines.push(`[${index + 1}] ${item.memory}`)
           if (item.id) lines.push(`记忆 ID：${item.id}`)
@@ -95,7 +95,7 @@ export function apply(ctx, inputConfig) {
         return textBlock(lines.join('\n'))
       },
     },
-    async execute(args, exec) {
+    async execute(args: any, exec: any) {
       const query = typeof args?.query === 'string' ? args.query.trim() : ''
       if (query === '') throw new Error('query 不能为空。')
       const topK = Number.isInteger(args?.top_k) ? args.top_k : config.topK
@@ -154,15 +154,15 @@ export function apply(ctx, inputConfig) {
         },
         required: ['status', 'namespace', 'kind', 'task_id'],
       },
-      render(_args, value) {
+      render(_args: any, value: any) {
         const project = projectTitle(value)
         if (value?.status === 'saved') {
-          return textBlock(`已保存到 MemoraX 团队记忆（项目：${project}，类型：${KIND_LABELS[value.kind] ?? value.kind}）。task_id：${value.task_id}。可以告诉群友已经记下。`)
+          return textBlock(`已保存到 MemoraX 团队记忆（项目：${project}，类型：${KIND_LABELS[value.kind as keyof typeof KIND_LABELS] ?? value.kind}）。task_id：${value.task_id}。可以告诉群友已经记下。`)
         }
-        return textBlock(`已提交 MemoraX 团队记忆（项目：${project}，类型：${KIND_LABELS[value?.kind] ?? value?.kind}），但异步处理尚未完成，task_id：${value?.task_id}，最后状态：${value?.last_status ?? 'unknown'}。不要声称已经保存成功，可以稍后用 memorax_qq_search 确认。`)
+        return textBlock(`已提交 MemoraX 团队记忆（项目：${project}，类型：${KIND_LABELS[value?.kind as keyof typeof KIND_LABELS] ?? value?.kind}），但异步处理尚未完成，task_id：${value?.task_id}，最后状态：${value?.last_status ?? 'unknown'}。不要声称已经保存成功，可以稍后用 memorax_qq_search 确认。`)
       },
     },
-    async execute(args, exec) {
+    async execute(args: any, exec: any) {
       const kind = args?.kind
       if (!Object.hasOwn(KIND_LABELS, kind)) throw new Error('kind 必须是 decision、todo、pitfall 或 note。')
       if (typeof args?.content !== 'string') throw new Error('content 必须是字符串。')
@@ -197,11 +197,11 @@ export function apply(ctx, inputConfig) {
         },
         required: ['namespace', 'projectId', 'projectName'],
       },
-      render(_args, value) {
+      render(_args: any, value: any) {
         return textBlock(`当前 QQ 群绑定的 MemoraX 项目：${value.projectName || '未命名项目'}（项目 ID：${value.projectId}）。`)
       },
     },
-    async execute(_args, exec) {
+    async execute(_args: any, exec: any) {
       const scope = await scopeOf(exec)
       return { namespace: scope.namespace, projectId: scope.projectId, projectName: scope.projectName }
     },

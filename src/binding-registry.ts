@@ -8,7 +8,7 @@ import { findQqGroupForSession, teamNamespaceForGroup } from './qq-session.js'
  * Only the reference (name) of an API key is stored here; the key itself is in
  * the DSH credential store.
  */
-export async function readBindingRegistry(registryPath) {
+export async function readBindingRegistry(registryPath: any) {
   let registry
   try {
     registry = JSON.parse(await readFile(registryPath, 'utf8'))
@@ -35,7 +35,7 @@ export async function readBindingRegistry(registryPath) {
  * registry's explicit defaultNamespace. In both cases the namespace must have
  * a binding; an unbound namespace fails closed.
  */
-export async function resolveProjectBinding({ sessionId, config }) {
+export async function resolveProjectBinding({ sessionId, config }: any) {
   const registry = await readBindingRegistry(config.registryPath)
   const groupOpenId = await findQqGroupForSession(sessionId, config.qqPrefsPath)
   let namespace

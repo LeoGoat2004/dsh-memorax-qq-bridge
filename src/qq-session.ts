@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises'
  * Derive a stable, opaque MemoraX user_id (the memory subject inside a
  * project) from a QQ group OpenID. The raw OpenID is not sent to MemoraX.
  */
-export function teamNamespaceForGroup(groupOpenId, prefix = 't4-qqgroup-') {
+export function teamNamespaceForGroup(groupOpenId: any, prefix = 't4-qqgroup-') {
   if (typeof groupOpenId !== 'string' || groupOpenId.trim() === '') {
     throw new Error('QQ 群 OpenID 为空，无法确定团队记忆域。')
   }
@@ -20,7 +20,7 @@ export function teamNamespaceForGroup(groupOpenId, prefix = 't4-qqgroup-') {
  * This is the only place where the bridge learns about QQ sessions: it does
  * not maintain a second copy of group membership or admission settings.
  */
-export async function findQqGroupForSession(sessionId, prefsPath) {
+export async function findQqGroupForSession(sessionId: any, prefsPath: any) {
   if (typeof sessionId !== 'string' || sessionId === '') return undefined
   let prefs
   try {
