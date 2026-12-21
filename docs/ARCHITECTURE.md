@@ -1,9 +1,8 @@
 # Architecture
 
-## Goal
+## Scope
 
-Make the DSH Agent reached from a QQ group use exactly one MemoraX project for
-its team memory. The binding is explicit, auditable, and fail-closed:
+The DSH bridge resolves a QQ group to one project and rejects unbound requests. Group resolution alone cannot authorize a person to approve a change or accept a task.
 
 ```text
 QQ group (dsh-qqbot) → group session → namespace → project binding → project API key
@@ -13,11 +12,11 @@ QQ group (dsh-qqbot) → group session → namespace → project binding → pro
 
 | Module | Responsibility | Does not do |
 | --- | --- | --- |
-| `src/index.js` | Registers DSH tools; validates arguments; renders compact, bounded results for the model | Keep state, store secrets, or read QQ messages directly |
-| `src/qq-session.js` | Reads dsh-qqbot's `sessionIds`; derives an opaque group namespace | Decide who may join a QQ group; duplicate QQ access rules |
-| `src/binding-registry.js` | Loads the user registry; resolves namespace → `projectId`/`projectName`/`credentialRef`; rejects unbound namespaces | Decide which MemoraX project an API key belongs to |
-| `src/memorax-client.js` | Calls the official REST API; validates response shapes; polls async Add status | Mint keys or manage projects |
-| `src/config.js` | Defaults, path expansion, URL normalization, timeouts | Contain deployment-specific IDs |
+| `src/index.ts` | Registers DSH tools; validates arguments; renders compact, bounded results for the model | Keep state, store secrets, or read QQ messages directly |
+| `src/qq-session.ts` | Reads dsh-qqbot's `sessionIds`; derives an opaque group namespace | Decide who may join a QQ group; duplicate QQ access rules |
+| `src/binding-registry.ts` | Loads the user registry; resolves namespace → `projectId`/`projectName`/`credentialRef`; rejects unbound namespaces | Decide which MemoraX project an API key belongs to |
+| `src/memorax-client.ts` | Calls the official REST API; validates response shapes; polls async Add status | Mint keys or manage projects |
+| `src/config.ts` | Defaults, path expansion, URL normalization, timeouts | Contain deployment-specific IDs |
 
 The package has no build step and only uses Node built-ins.
 

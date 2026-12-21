@@ -19,7 +19,7 @@ function errorDetail(value) {
 }
 
 function delay(ms, signal) {
-  return new Promise((resolve, reject) => {
+  return new Promise<void>((resolve, reject) => {
     if (signal?.aborted) {
       reject(signal.reason instanceof Error ? signal.reason : new Error('MemoraX 操作已取消'))
       return
@@ -36,7 +36,7 @@ function delay(ms, signal) {
   })
 }
 
-async function memoryxRequest({ baseUrl, apiKey, path, method = 'GET', body, signal, timeoutMs = 60000 }) {
+async function memoryxRequest({ baseUrl, apiKey, path, method = 'GET', body, signal, timeoutMs = 60000 }: any) {
   const timeoutMsSafe = Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 60000
   const timeoutSignal = AbortSignal.timeout(timeoutMsSafe)
   const requestSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal
@@ -108,7 +108,7 @@ export async function searchProjectMemory({
   }
   const items = Array.isArray(data.data) ? data.data : []
   const results = items.map((item) => {
-    const result = { id: item.id, memory: item.memory }
+    const result: any = { id: item.id, memory: item.memory }
     if (typeof item.score === 'number') result.score = item.score
     if (typeof item.created_at === 'string') result.created_at = item.created_at
     if (typeof item.updated_at === 'string') result.updated_at = item.updated_at
@@ -189,7 +189,7 @@ export async function rememberProjectMemory({
       : raw
     lastStatus = String(state?.status ?? 'unknown')
     if (lastStatus === 'success') {
-      const value = { status: 'saved', namespace, kind, task_id: taskId }
+    const value: any = { status: 'saved', namespace, kind, task_id: taskId }
       if (typeof state?.memory?.total === 'number') value.memory_count = state.memory.total
       return value
     }

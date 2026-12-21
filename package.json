@@ -1,6 +1,6 @@
 {
   "name": "@memorax-hackathon/dsh-memorax-qq-bridge",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "MemoraX QQ Project Bridge: binds QQ group conversations to MemoraX projects through project-scoped API keys.",
   "license": "MIT",
@@ -23,16 +23,16 @@
   "engines": {
     "node": ">=20.3.0"
   },
-  "main": "./src/index.js",
+  "main": "./dist/src/index.js",
   "icon": "./icon.svg",
   "exports": {
-    ".": "./src/index.js",
+    ".": "./dist/src/index.js",
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
-    "src",
+    "dist",
     "cordis.patch.yml",
     "bindings.example.json",
     "icon.svg",
@@ -41,16 +41,22 @@
     "LICENSE",
     "README.md",
     "README.zh.md",
-    "SECURITY.md",
-    "tests",
-    "scripts"
+    "SECURITY.md"
   ],
   "scripts": {
-    "test": "node --test tests/bridge.test.mjs"
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test tests/bridge.test.mjs",
+    "prepare": "npm run build",
+    "prepack": "npm run build"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "5.9.2"
   }
 }

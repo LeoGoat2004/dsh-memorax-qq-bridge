@@ -3,9 +3,9 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { normalizeBaseUrl, normalizeConfig } from '../src/config.js'
-import { resolveProjectBinding } from '../src/binding-registry.js'
-import { findQqGroupForSession, teamNamespaceForGroup } from '../src/qq-session.js'
+import { normalizeBaseUrl, normalizeConfig } from '../dist/src/config.js'
+import { resolveProjectBinding } from '../dist/src/binding-registry.js'
+import { findQqGroupForSession, teamNamespaceForGroup } from '../dist/src/qq-session.js'
 
 async function setup({ bindSecond = false } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'memorax-qq-bridge-'))

@@ -1,13 +1,8 @@
-# MemoraX QQ Project Bridge
+# MemoraX QQ 群项目桥接
 
 [English](README.md) | 简体中文
 
-一个 DeepSeek Harness（DSH）插件：把
-[`@tencent-connect/dsh-qqbot`](https://github.com/tencent-connect/dsh-qqbot)
-接入的每个 QQ 群，绑定到独立的 [MemoraX](https://platform.memoraxai.com/) 项目，
-并使用该项目的专属读写 API Key。
-
-**一个 QQ 群 → 一个项目。** 未绑定的群会被直接拒绝，不会回退到账号的 Default Project。
+DSH 通过 [`@tencent-connect/dsh-qqbot`](https://github.com/tencent-connect/dsh-qqbot) 将每个QQ群绑定到独立的 [MemoraX](https://platform.memoraxai.com/) 项目，按项目凭据显式读写。未绑定即拒绝。此桥接不负责岗位授权或多 Agent 调度。
 
 ## 功能
 
@@ -27,7 +22,7 @@
 ## 安装
 
 1. 确认 QQ 机器人能在群里回复。
-2. 在 DSH Desktop 的 **插件 → 添加插件** 中安装本目录（含 `package.json`），或用 CLI：
+2. 在本目录运行 `npm install && npm run build`，再在 DSH Desktop 的 **插件 → 添加插件** 中安装本目录（含 `package.json`），或用 CLI：
 
    ```bash
    npx @deepseek-ai/dsh plugin --profile <profile> add /absolute/path/to/dsh-memorax-qq-bridge
@@ -44,7 +39,7 @@
 4. 在群里发送 `/bot-me` 获取本群 OpenID，然后计算命名空间：
 
    ```bash
-   node scripts/qq-namespace.mjs <GROUP_OPENID>
+   node dist/scripts/qq-namespace.js <GROUP_OPENID>
    ```
 
 5. 把 [`bindings.example.json`](bindings.example.json) 复制为

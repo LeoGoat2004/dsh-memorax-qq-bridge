@@ -2,13 +2,7 @@
 
 English | [简体中文](README.zh.md)
 
-A DeepSeek Harness (DSH) plugin that binds each QQ group served by
-[`@tencent-connect/dsh-qqbot`](https://github.com/tencent-connect/dsh-qqbot)
-to its own [MemoraX](https://platform.memoraxai.com/) project, using a
-project-scoped read/write API key.
-
-**One QQ group → one project.** Unbound groups are rejected and never fall
-back to the account's Default Project.
+This DSH bridge binds each QQ group served by [`@tencent-connect/dsh-qqbot`](https://github.com/tencent-connect/dsh-qqbot) to one [MemoraX](https://platform.memoraxai.com/) project with its own credentials. Unbound groups are denied. Role authorization and agent scheduling are outside its scope.
 
 ## Features
 
@@ -29,7 +23,7 @@ back to the account's Default Project.
 ## Install
 
 1. Make sure the QQ bot can reply in your group.
-2. Install this directory (the folder containing `package.json`) via
+2. Run `npm install && npm run build` in this directory, then install it via
    **Plugins → Add plugin** in DSH Desktop, or with the CLI:
 
    ```bash
@@ -47,7 +41,7 @@ back to the account's Default Project.
 4. Send `/bot-me` in the group to get its OpenID, then run:
 
    ```bash
-   node scripts/qq-namespace.mjs <GROUP_OPENID>
+   node dist/scripts/qq-namespace.js <GROUP_OPENID>
    ```
 
 5. Copy [`bindings.example.json`](bindings.example.json) to
