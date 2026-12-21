@@ -46,7 +46,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test tests/bridge.test.mjs",
+    "test": "npm run build && node --test dist/tests/*.test.js",
     "prepare": "npm run build",
     "prepack": "npm run build"
   },
